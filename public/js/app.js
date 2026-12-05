@@ -81,10 +81,30 @@ function setClientMode(enable) {
     if (btnText) btnText.textContent = 'Modo Apresentação (Ativo)';
 
     if (NICHES[cur]) {
+      const N = NICHES[cur];
       const csBiz = $('csBiz');
       const csAgent = $('csAgent');
-      if (csBiz) csBiz.textContent = NICHES[cur].biz || 'Seu Negócio';
-      if (csAgent) csAgent.textContent = NICHES[cur].agent || 'Atendimento Inteligente 24/7';
+      const csIcon = $('csIcon');
+      const csBullets = $('csBullets');
+      if (csBiz) csBiz.textContent = N.biz || 'Seu Negócio';
+      if (csAgent) csAgent.textContent = N.agent || 'Atendimento Inteligente 24/7';
+      if (csIcon) {
+        const iconMap = { psico: '🧠', odonto: '🦷', adv: '⚖️', med: '🩺', imob: '🏢', rafael: '🏢', dale: '🍨' };
+        csIcon.textContent = iconMap[cur] || '🤖';
+        if (N.color) { csIcon.style.background = N.color; csIcon.style.color = '#fff'; }
+      }
+      if (csBullets) {
+        const customBenefits = {
+          psico: [
+            ['Acolhimento Ético 24/7:', 'Responde em segundos enquanto você está em sessão, dentro das normas do CFP.'],
+            ['Zero No-Show:', 'Lembretes automáticos que reduzem faltas nas sessões online e presenciais.'],
+            ['Triagem Online & Presencial:', 'Identifica a modalidade e envia o link seguro do Google Meet.'],
+            ['Google Agenda:', 'Horários marcados caem direto na sua agenda pessoal sem conflito.']
+          ]
+        };
+        const items = customBenefits[cur] || (N.caps || []).slice(0, 4).map(c => [`${c}:`, 'Executado automaticamente 24 horas por dia no WhatsApp e Instagram.']);
+        csBullets.innerHTML = `<p style="margin:0 0 8px;font-weight:700;color:#F59E0B;">Benefícios para o seu Negócio:</p><div style="display:flex;flex-direction:column;gap:6px;">${items.map(([t, d]) => `<div style="display:flex;align-items:flex-start;gap:6px;"><span style="color:#10B981;font-weight:bold;">✓</span><span><strong>${esc(t)}</strong> ${esc(d)}</span></div>`).join('')}</div>`;
+      }
     }
   } else {
     document.body.classList.remove('client-mode');
@@ -406,7 +426,9 @@ async function runCal(c, my) {
   const m = addMsg('ai', `<div class="lnk" style="display:flex;gap:10px;align-items:center;background:rgba(0,0,0,0.05);border-radius:8px;padding:8px;margin-bottom:6px;">
     <div style="width:38px;height:38px;border-radius:8px;background:#1A73E8;color:#fff;display:grid;place-items:center;">${ic('calcheck')}</div>
     <div><b>${esc(c.title)}</b><br><small style="color:#667781">calendar.google.com</small></div>
-  </div><span style="color:#027EB5;font-weight:600;font-size:13.5px;">Escolher dia e horário</span>`);
+  </div><button type="button" class="cal-open-btn" style="background:none;border:none;padding:0;color:#027EB5;font-weight:600;font-size:13.5px;cursor:pointer;">Escolher dia e horário</button>`);
+  const calBtn = m.querySelector('.cal-open-btn');
+  if (calBtn) calBtn.onclick = () => { if (g.innerHTML) { g.setAttribute('aria-hidden', 'false'); g.classList.add('open'); } };
 
   setStatus('wait', 'Cliente escolhendo horário');
   if (!await sleep(1300, my)) return false;
@@ -1028,6 +1050,13 @@ window.addEventListener('DOMContentLoaded', () => {
     const shouldBeClient = clientParam === '1' || clientParam === 'cliente' || cur === 'rafael';
     if (clientParam !== '0' && shouldBeClient) {
       setClientMode(true);
+      if (clientParam === '1' || clientParam === 'cliente') {
+        document.body.classList.add('client-locked');
+      }
+    }
+    const activeNiche = document.querySelector('#niches .niche[aria-pressed="true"]');
+    if (activeNiche && activeNiche.scrollIntoView) {
+      activeNiche.scrollIntoView({ behavior: 'auto', inline: 'center', block: 'nearest' });
     }
   } catch (e) {}
 

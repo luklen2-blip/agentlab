@@ -651,9 +651,9 @@ const NICHES_DATA = (function() {
         { bot: 'Perfeito, Mariana! O atendimento online proporciona total conforto e privacidade, em conformidade com as normas do Conselho Federal de Psicologia (CFP).' },
         { bot: 'O valor da sessão avulsa é R$ 180,00 ou temos plano mensal com desconto. Vou abrir a agenda oficial do Dr. Sérgio para você escolher o melhor dia e horário 👇' },
         { node: 'agenda', log: 'calendar.booking_link → agenda psicoterapia_online' },
-        { cal: { title: 'Sessão de Psicoterapia Individual (Online)', who: 'Dr. Sérgio · Psicólogo Clínico', dur: '50 min', place: 'Google Meet Seguro', days: { 20: ['14:00', '16:00', '18:00'], 21: ['10:00', '15:00'], 22: ['11:00', '17:00'] }, pick: [20, '16:00'] } },
-        { node: 'book', log: 'calendar.webhook → sessao criada ter 20/10 16:00 · Meet gerado ✓', ctx: { 'Sessão': 'Ter 20/10 · 16:00' } },
-        { bot: 'Confirmado! Sua primeira sessão com o Dr. Sérgio está agendada para terça, 20/10 às 16h ✅' },
+        { cal: { title: 'Sessão de Psicoterapia Individual (Online)', who: 'Dr. Sérgio · Psicólogo Clínico', dur: '50 min', place: 'Google Meet Seguro', days: { 8: ['14:00', '16:00', '18:00'], 9: ['10:00', '15:00'], 10: ['11:00', '17:00'] }, pick: [8, '16:00'] } },
+        { node: 'book', log: 'calendar.webhook → sessao criada ter 08/12 16:00 · Meet gerado ✓', ctx: { 'Sessão': 'Ter 08/12 · 16:00' } },
+        { bot: 'Confirmado! Sua primeira sessão com o Dr. Sérgio está agendada para terça, 08/12 às 16h ✅' },
         { bot: 'O link protegido do Google Meet e as orientações foram enviados para o seu e-mail e WhatsApp. Cuide-se com carinho, nos vemos em breve! 🤍' },
         { node: 'done', log: 'conversation.closed · prontuario_atualizado' }
       ],

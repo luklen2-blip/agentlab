@@ -1245,12 +1245,25 @@ svg.i {
 /* ===================================================================
    MODO APRESENTAÇÃO DO CLIENTE (OCULTA INFORMAÇÕES DE GANHOS E AGÊNCIA)
    =================================================================== */
+@media (max-width: 720px) {
+  .brand { flex-wrap: wrap; gap: 8px; max-width: 100%; }
+  .logo { border-right: none; padding-right: 0; }
+  .brand-sub { min-width: 0; max-width: 100%; }
+  .brand-sub h1 { font-size: 16px; line-height: 1.25; }
+  .brand-sub p { font-size: 12px; }
+}
+
 body.client-mode #seal,
 body.client-mode #simulador,
 body.client-mode #btnExportAgent,
+body.client-mode #btnOpenGuide,
+body.client-mode #btnCreateAgent,
 body.client-mode .price-seal,
 body.client-mode section.sim,
 body.client-mode .sim-h {
+  display: none !important;
+}
+body.client-locked #btnModeToggle {
   display: none !important;
 }
 
