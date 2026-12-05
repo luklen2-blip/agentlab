@@ -27,7 +27,7 @@ async function runTests() {
   // 1. Testar Arquivos de Infraestrutura Obrigatórios
   console.log(`[1] Verificação de Arquivos de Infraestrutura`);
   const rootDir = path.join(__dirname, '..');
-  const inDocker = fs.existsSync('/.dockerenv');
+  const inDocker = !fs.existsSync(path.join(rootDir, '.git'));
   assert(fs.existsSync(path.join(rootDir, 'render.yaml')), 'render.yaml existe');
   assert(fs.existsSync(path.join(rootDir, 'Dockerfile')), 'Dockerfile existe');
   if (!inDocker) {
