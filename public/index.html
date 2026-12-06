@@ -114,10 +114,16 @@
           <div class="touch" id="touch" aria-hidden="true"></div>
         </div>
       </div>
-      <button class="btn reset" id="reset2" type="button">
-        <svg class="i" viewBox="0 0 24 24"><path d="M4 4v6h6"/><path d="M20 12a8 8 0 1 1-2.3-5.7L20 9"/></svg>
-        Recomeçar conversa
-      </button>
+      <div style="display:flex;gap:8px;width:100%;justify-content:center;flex-wrap:wrap;">
+        <button class="btn reset" id="reset2" type="button">
+          <svg class="i" viewBox="0 0 24 24"><path d="M4 4v6h6"/><path d="M20 12a8 8 0 1 1-2.3-5.7L20 9"/></svg>
+          Recomeçar conversa
+        </button>
+        <button class="btn" id="btnSimAudio" type="button" title="Simular cliente enviando áudio no WhatsApp">
+          <svg class="i" viewBox="0 0 24 24"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+          Simular Áudio
+        </button>
+      </div>
     </section>
 
     <!-- COLUNA 2: PIPELINE DE NÓS / FLUXO DE EXECUÇÃO -->
@@ -181,18 +187,6 @@
       </div>
 
       <!-- Selo Comercial -->
-      <div class="price-seal" id="seal" aria-live="polite">
-        <div class="ps-top">
-          <span class="ps-ic">
-            <svg class="i" viewBox="0 0 24 24"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8" r="1.5"/></svg>
-          </span>
-          <span class="ps-lbl">Valor Recomendado deste Agente</span>
-        </div>
-        <div class="ps-val" id="psVal">—</div>
-        <div class="ps-cx" id="psCx"></div>
-        <div class="ps-why" id="psWhy"></div>
-        <button class="ps-btn" id="psBtn" type="button">Simular minha renda mensal ↓</button>
-      </div>
 
       <!-- Exportador -->
       <button class="btn" id="btnExportAgent" style="justify-content:center;padding:12px;font-weight:700;background:var(--surface);border-color:var(--accent);color:var(--accent);" type="button">
@@ -224,59 +218,6 @@
     </aside>
   </main>
 
-  <!-- SEÇÃO 2: SIMULADOR DE RENDA E FATURAMENTO COMERCIAL -->
-  <section class="panel sim" id="simulador">
-    <div class="sim-h">
-      <div>
-        <div class="eyebrow">Simulador de Faturamento e MRR</div>
-        <h2>Quanto você fatura implementando agentes de IA</h2>
-        <p>Simule a receita acumulando taxas de implantação única e mensalidades recorrentes de suporte (MRR), somadas a serviços complementares.</p>
-      </div>
-    </div>
-
-    <div class="sim-grid">
-      <div class="ctl">
-        <div>
-          <h4>Clientes fechados por mês <span>arraste para simular</span></h4>
-          <div class="qty"><b id="qN">3</b><input type="range" id="qty" min="1" max="20" value="3" aria-label="Clientes por mês"></div>
-        </div>
-        <div>
-          <h4>Complexidade e valor do agente <span>implantação + mensalidade</span></h4>
-          <div class="tiers" id="tiers"></div>
-        </div>
-        <div>
-          <h4>Serviços complementares de alto valor <button class="linkbtn" id="allEx" type="button" style="border:0;background:none;color:var(--accent);font-weight:600;font-size:12px;cursor:pointer;">Marcar todos</button></h4>
-          <div class="extras" id="extras"></div>
-        </div>
-      </div>
-
-      <div class="res">
-        <div class="hero-num">
-          <div><span>Implantações por mês</span><b id="h1">—</b><small id="h1s"></small></div>
-          <div><span>Suporte recorrente mensal</span><b id="h2">—</b><small id="h2s"></small></div>
-          <div><span>Total acumulado no ano</span><b id="h3">—</b><small id="h3s"></small></div>
-        </div>
-
-        <div class="res-row">
-          <div class="rbox"><h5>Por cliente individual</h5><div id="perCli"></div></div>
-          <div class="rbox"><h5 id="xLbl">3 clientes por mês</h5><div id="perX"></div></div>
-        </div>
-
-        <div class="chart">
-          <h5>Evolução mês a mês (<span id="cN">3 clientes</span>/mês)</h5>
-          <p style="margin:2px 0 8px;font-size:12.5px;color:var(--muted)">No 12º mês você terá <b id="cumN" style="color:var(--fg)">36</b> clientes ativos pagando <b id="cumTot" style="color:var(--ok)">—</b> de suporte recorrente.</p>
-          <div style="display:flex;gap:14px;font-size:12px;color:var(--muted);margin-bottom:10px;">
-            <span><i style="display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;background:var(--accent)"></i>Implantações do mês</span>
-            <span><i style="display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;background:var(--ok)"></i>Suporte recorrente acumulado</span>
-          </div>
-          <div class="bars" id="bars"></div>
-          <div class="months" id="months"></div>
-        </div>
-
-        <p class="note" style="font-size:12px;color:var(--muted);margin:0;">* Projeções brutas de referência comercial. Custos com infraestrutura (servidores, API WhatsApp e OpenAI/Gemini) e impostos variam conforme a operação de cada desenvolvedor.</p>
-      </div>
-    </div>
-  </section>
 
   <!-- RODAPÉ LEGAL E COMPLIANCE -->
   <footer class="foot">
@@ -490,13 +431,12 @@
       <!-- PASSO 4 -->
       <div class="guide-pane" id="guide-pane-4" style="display:none;">
         <div class="guide-badge">Passo 4 de 4 · Faturamento & Exportação</div>
-        <h4>Simule Lucros e Exporte o Workflow para o n8n</h4>
+        <h4>Exporte o Workflow para o n8n / Typebot</h4>
         <p>Apresente o retorno financeiro ao seu cliente e feche contratos com implantação única e mensalidade recorrente (MRR).</p>
         
         <div class="guide-box">
           <b>Como precificar e produzir:</b>
           <ul>
-            <li><b>Selo de Preço Recomendado:</b> Cada nicho informa o valor de mercado sugerido para implantação (R$ 2.500 a R$ 5.500) e suporte mensal (R$ 800 a R$ 1.600/mês).</li>
             <li><b>Simulador de Renda:</b> Ajuste o slider para 1 a 20 clientes por mês e veja a projeção de faturamento acumulado em 12 meses.</li>
             <li><b>Exportação Pronta:</b> Clique em <b>'Exportar Agente'</b> para baixar o JSON compatível com o <b>n8n</b> ou copiar o System Prompt para OpenAI/Gemini/Claude.</li>
           </ul>

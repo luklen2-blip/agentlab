@@ -593,10 +593,11 @@ function ask(text) {
       { bot: f.a }
     );
   } else {
+    const resumo = `Lead/Paciente em ${N.biz} · Dúvida específica: "${text.slice(0, 60)}${text.length > 60 ? '...' : ''}"`;
     sc.push(
       { node: 'intent', log: 'intent.classify → fora_da_base (0.42)' },
-      { node: 'handoff', log: 'handoff.create → chamado transferido à equipe humana ✓', ctx: { 'Status Atendimento': 'Transferido para Humano' } },
-      { bot: 'Excelente pergunta! Como essa questão exige uma análise específica, acabei de notificar a nossa equipe humana e em instantes um especialista continuará com você por aqui, tá bom?' }
+      { node: 'handoff', log: 'handoff.create → chamado transferido à equipe humana com resumo ✓', ctx: { 'Status Atendimento': 'Transferido para Humano', 'Resumo Handoff': resumo } },
+      { bot: 'Excelente pergunta! Como essa questão exige uma análise específica, acabei de notificar a nossa equipe humana com o resumo da nossa conversa e em instantes um especialista continuará com você por aqui, tá bom?' }
     );
   }
 
@@ -671,6 +672,7 @@ let simTier = 'niche';
 const simEx = {};
 
 function renderSeal() {
+  if (!$('psVal')) return;
   if (isClientMode) {
     const seal = $('seal');
     if (seal) seal.style.setProperty('display', 'none', 'important');
@@ -693,6 +695,7 @@ function tierVal(t) {
 }
 
 function renderTiers() {
+  if (!$('tiers')) return;
   $('tiers').innerHTML = TIERS.map(t => {
     const v = tierVal(t);
     return `<button class="tier" type="button" data-k="${t.k}" aria-pressed="${simTier === t.k}"><b>${esc(v.name)}</b><span>${brl(v.impl)} + ${brl(v.sup)}/mês</span></button>`;
@@ -706,6 +709,7 @@ function renderTiers() {
 }
 
 function renderExtras() {
+  if (!$('extras')) return;
   $('extras').innerHTML = EXTRAS.map(e => `
     <label class="ex" for="ex-${e.k}">
       <input type="checkbox" id="ex-${e.k}" ${simEx[e.k] ? 'checked' : ''}>
@@ -732,6 +736,7 @@ function syncAll() {
 }
 
 function calc() {
+  if (!$('qty')) return;
   const X = +$('qty').value;
   const t = tierVal(TIERS.find(x => x.k === simTier) || TIERS[0]);
   const exOnce = EXTRAS.filter(e => simEx[e.k] && e.once);
@@ -804,12 +809,14 @@ function initControls() {
     renderExtras();
     calc();
   };
-  $('psBtn').onclick = () => {
-    simTier = 'niche';
-    renderTiers();
-    calc();
-    $('simulador').scrollIntoView({ behavior: 'smooth', block: 'start' });
-  };
+  if ($('psBtn')) {
+    $('psBtn').onclick = () => {
+      simTier = 'niche';
+      renderTiers();
+      calc();
+      if ($('simulador')) $('simulador').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    };
+  }
   renderExtras();
 
   const btnMode = $('btnModeToggle');
@@ -846,6 +853,15 @@ function initControls() {
   };
   $('restart').onclick = start;
   $('reset2').onclick = start;
+  if ($('btnSimAudio')) {
+    $('btnSimAudio').onclick = () => {
+      if ($('inp').disabled) return;
+      const N = NICHES[cur];
+      const sample = (N.chips && N.chips[0]) ? N.chips[0] : 'Olá, gostaria de saber valores e horários disponíveis';
+      log('audio.transcribe → Whisper v3 (00:08) · áudio transcrito ✓', 'sep');
+      ask(`🎤 [Áudio 0:08] "${sample}"`);
+    };
+  }
   $('form').onsubmit = e => {
     e.preventDefault();
     if (!$('inp').disabled) ask($('inp').value);
