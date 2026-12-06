@@ -83,14 +83,14 @@ function resolveStaticPath(pathname) {
   const normalizedSlash = (pathname || '/').replace(/\\/g, '/');
   const safePath = path.normalize(normalizedSlash).replace(/\\/g, '/').replace(/^(\.\.[\/\\])+/, '');
   const searchRoots = [
-    __dirname,
-    process.cwd(),
     path.join(__dirname, 'public'),
     path.join(__dirname, 'public', 'css'),
     path.join(__dirname, 'public', 'js'),
     path.join(process.cwd(), 'public'),
     path.join(process.cwd(), 'public', 'css'),
-    path.join(process.cwd(), 'public', 'js')
+    path.join(process.cwd(), 'public', 'js'),
+    __dirname,
+    process.cwd()
   ];
 
   // Mapeamento de rotas legais amigáveis
