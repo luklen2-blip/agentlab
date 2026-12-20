@@ -395,6 +395,8 @@
           <button class="guide-action-btn" type="button" onclick="selectNicheFromGuide('rafael')" style="border-color:#D97706;font-weight:700;">🏢 Testar Rafael Imóveis (Sofia IA)</button>
           <button class="guide-action-btn" type="button" onclick="selectNicheFromGuide('dale')" style="border-color:#FF6B8B;font-weight:700;">🍨 Testar Sorveteria D'ALÊ</button>
           <button class="guide-action-btn" type="button" onclick="selectNicheFromGuide('psico')">🌸 Testar Psicologia (Dr. Sérgio)</button>
+          <a class="guide-action-btn" href="/agent-psi" style="text-decoration:none;border-color:#0f766e;color:#0f766e;font-weight:700;">🧠 Abrir Página Agent Psi</a>
+          <a class="guide-action-btn" href="/agent-psi/configurar" style="text-decoration:none;border-color:#0f766e;color:#0f766e;font-weight:700;">⚙️ Configurar Secretária (Agent Psi)</a>
           <button class="guide-action-btn" type="button" onclick="selectNicheFromGuide('adv')">⚖️ Testar Advocacia</button>
           <button class="guide-action-btn" type="button" onclick="selectNicheFromGuide('est')">✨ Testar Estética</button>
         </div>
@@ -455,12 +457,14 @@
           <ul>
             <li><b>Simulador de Renda:</b> Ajuste o slider para 1 a 20 clientes por mês e veja a projeção de faturamento acumulado em 12 meses.</li>
             <li><b>Exportação Pronta:</b> Clique em <b>'Exportar Agente'</b> para baixar o JSON compatível com o <b>n8n</b> ou copiar o System Prompt para OpenAI/Gemini/Claude.</li>
+            <li><b>Configurar Consultório (Agent Psi):</b> Para psicólogos, use a rota dedicada <b>/agent-psi/configurar</b> (ou clique em <b>🧠 Agent Psi → ⚙️ Configurar</b> no topo) para definir horários, modalidades, regras do CFP e copiar o prompt pronto para o n8n.</li>
           </ul>
         </div>
 
         <div class="guide-actions-row">
           <button class="guide-action-btn" type="button" onclick="goToSimulatorFromGuide()">📊 Ir para o Simulador de Renda</button>
           <button class="guide-action-btn" type="button" onclick="openExportFromGuide()">📥 Abrir Central de Exportação</button>
+          <a class="guide-action-btn" href="/agent-psi/configurar" style="text-decoration:none;border-color:#0f766e;color:#0f766e;font-weight:700;">⚙️ Configurar Secretária (Agent Psi)</a>
         </div>
       </div>
     </div>
