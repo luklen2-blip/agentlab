@@ -24,7 +24,8 @@ const MIME_TYPES = {
   '.woff2': 'font/woff2',
   '.woff': 'font/woff',
   '.ttf': 'font/ttf',
-  '.txt': 'text/plain; charset=utf-8'
+  '.txt': 'text/plain; charset=utf-8',
+  '.xml': 'application/xml; charset=utf-8'
 };
 
 // Cálculo de CRC16 oficial do Banco Central (Polinômio 0x1021)
@@ -106,6 +107,12 @@ function resolveStaticPath(pathname) {
       if (fs.existsSync(p)) return p;
     }
   }
+  if (safePath === '/agent-psi' || safePath === '/agent-psi/' || safePath === 'agent-psi') {
+    for (const root of searchRoots) {
+      const p = path.join(root, 'agent-psi.html');
+      if (fs.existsSync(p)) return p;
+    }
+  }
 
   for (const root of searchRoots) {
     const candidate = path.join(root, safePath);
@@ -161,6 +168,29 @@ const server = http.createServer((req, res) => {
       uptime_seconds: Math.floor(process.uptime()),
       timestamp: new Date().toISOString()
     }));
+    return;
+  }
+
+  // 1b. CALCULADORA DE ROI (Agent Psi + WebMCP)
+  if (pathname === '/api/roi' && req.method === 'GET') {
+    const perdidos = Math.max(0, Math.min(100, Number(parsedUrl.searchParams.get('perdidosSemana')) || 4));
+    const valor = Math.max(50, Math.min(5000, Number(parsedUrl.searchParams.get('valorSessao')) || 180));
+    const taxa = Math.max(5, Math.min(100, Number(parsedUrl.searchParams.get('taxaConversao')) || 50)) / 100;
+    const consultasPerdidasMes = Math.round(perdidos * 4.33 * taxa * 10) / 10;
+    const receitaRecuperavelMes = Math.round(consultasPerdidasMes * valor * 100) / 100;
+    const roiMultiplicador = receitaRecuperavelMes > 0 ? Math.round((receitaRecuperavelMes / 99.9) * 10) / 10 : 0;
+    res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
+    res.end(JSON.stringify({ perdidosSemana: perdidos, valorSessao: valor, taxaConversao: Math.round(taxa * 100), consultasPerdidasMes, receitaRecuperavelMes, custoMensalAgentPsi: 99.9, roiMultiplicador }));
+    return;
+  }
+
+  // 1c. GET /api/pix (Agent Psi)
+  if (pathname === '/api/pix' && req.method === 'GET') {
+    const txid = parsedUrl.searchParams.get('txid') || 'AGENTPSI01';
+    const key = process.env.PIX_KEY || 'luklen2@gmail.com';
+    const payload = generatePixPayload({ key, name: 'AGENT PSI', city: 'SAO PAULO', amount: 99.9, txid });
+    res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
+    res.end(JSON.stringify({ chave: key, valor: 99.9, moeda: 'BRL', payload }));
     return;
   }
 

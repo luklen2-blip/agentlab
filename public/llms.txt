@@ -1,0 +1,14 @@
+# AgentLab Pro & Agent Psi
+
+> Laboratório interativo de agentes de IA para WhatsApp e Instagram, incluindo o **Agent Psi** (secretária virtual ética para psicólogos em conformidade com o CFP e LGPD).
+
+## Páginas Principais
+- [AgentLab Pro (Simulador)](https://agentlab-studio.onrender.com/): Demonstração interativa multi-nicho para WhatsApp e Instagram Direct.
+- [Agent Psi · Psicologia (Demo ao vivo)](https://agentlab-studio.onrender.com/?niche=psico&client=1): Ambiente interativo para consultórios de psicologia.
+- [Agent Psi · Landing Page & Calculadora de ROI](/agent-psi): Página de oferta (7 dias grátis + R$ 99,90/mês no PIX), calculadora interativa de pacientes perdidos e checkout PIX EMV.
+- [Termos de Uso](/termos)
+- [Política de Privacidade (LGPD)](/privacidade)
+
+## Feeds
+- [JSON Feed](/feed.json)
+- [RSS Feed](/feed.xml)

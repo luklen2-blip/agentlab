@@ -8,6 +8,18 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
   <link rel="stylesheet" href="app.css">
+  <link rel="alternate" type="application/rss+xml" title="RSS AgentLab Pro" href="/feed.xml">
+  <link rel="alternate" type="application/feed+json" title="JSON Feed AgentLab Pro" href="/feed.json">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "AgentLab Pro & Agent Psi",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Web, WhatsApp, Instagram",
+    "description": "Laboratório interativo de agentes de IA para WhatsApp e Instagram, incluindo o Agent Psi (secretária ética CFP para psicólogos)."
+  }
+  </script>
 </head>
 <body>
 <div class="wrap">
@@ -464,6 +476,28 @@
 <script src="data-niches.js"></script>
 <script src="agent-studio.js"></script>
 <script src="app.js"></script>
+<script>
+if (typeof navigator !== "undefined" && navigator.modelContext && navigator.modelContext.registerTool) {
+  navigator.modelContext.registerTool({
+    name: "calcular_roi_agenda_psi",
+    description: "Calcula quantas consultas e receita mensal um psicólogo perde por demora no WhatsApp versus R$ 99,90/mês do Agent Psi.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        perdidosSemana: { type: "number" },
+        valorSessao: { type: "number" },
+        taxaConversao: { type: "number" }
+      }
+    },
+    async execute(args) {
+      const qs = new URLSearchParams(args || {}).toString();
+      const res = await fetch("/api/roi?" + qs);
+      const data = await res.json();
+      return { content: [{ type: "text", text: JSON.stringify(data) }] };
+    }
+  });
+}
+</script>
 </body>
 </html>
 

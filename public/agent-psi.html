@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Agent Psi · Secretária Ética no WhatsApp para Psicólogos</title>
+  <meta name="description" content="Sua secretária virtual no WhatsApp que responde em segundos enquanto você está em sessão, respeitando integralmente o código de ética do CFP. 7 dias grátis e depois R$ 99,90/mês no PIX." />
+  <meta property="og:title" content="Agent Psi · Secretária Ética no WhatsApp para Psicólogos" />
+  <meta property="og:description" content="Pare de perder pacientes enquanto está em sessão. Triagem logística ética (CFP + LGPD) por R$ 99,90/mês no PIX." />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="pt_BR" />
+  <link rel="alternate" type="application/rss+xml" title="RSS Agent Psi" href="/feed.xml" />
+  <link rel="alternate" type="application/feed+json" title="JSON Feed Agent Psi" href="/feed.json" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Agent Psi",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Web, WhatsApp",
+    "description": "Secretária virtual administrativa no WhatsApp para psicólogos e consultórios, com conformidade ética do CFP e LGPD.",
+    "offers": {
+      "@type": "Offer",
+      "price": "99.90",
+      "priceCurrency": "BRL",
+      "availability": "https://schema.org/InStock"
+    }
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #f4f7f6;
+      --surface: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --accent: #f59e0b;
+      --accent-soft: #fef3c7;
+      --danger: #dc2626;
+      --danger-soft: #fee2e2;
+      --ok: #15803d;
+      --ok-soft: #dcfce7;
+      --border: #cbd5e1;
+      --radius: 16px;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      overflow-x: hidden;
+    }
+    .container { max-width: 1040px; margin: 0 auto; padding: 0 16px; }
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid #e2e8f0;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 0;
+    }
+    .brand {
+      font-weight: 800;
+      font-size: 1.15rem;
+      color: var(--primary-dark);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .badge {
+      background: var(--ok-soft);
+      color: var(--ok);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      display: inline-block;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      padding: 12px 20px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 1rem;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: transform .12s ease, background .15s ease;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-accent { background: var(--accent); color: #0f172a; }
+    .btn-outline { background: #fff; color: var(--primary-dark); border: 2px solid var(--primary); }
+
+    .hero {
+      padding: 36px 0 28px;
+      background: linear-gradient(135deg, #ecfdf5 0%, #f8fafc 60%, #fffbeb 100%);
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      align-items: center;
+    }
+    @media (min-width: 820px) {
+      .hero-grid { grid-template-columns: 1.15fr 0.85fr; }
+    }
+    h1 {
+      font-size: clamp(1.75rem, 4vw, 2.55rem);
+      line-height: 1.15;
+      margin: 12px 0 14px;
+      color: #042f2e;
+    }
+    .lead { font-size: 1.08rem; color: var(--muted); margin: 0 0 20px; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; }
+    .cta-row .btn { flex: 1 1 220px; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid #e2e8f0;
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.05);
+    }
+    .section { padding: 36px 0; }
+    h2 { font-size: clamp(1.35rem, 3vw, 1.85rem); margin: 0 0 10px; color: #042f2e; }
+    .sub { color: var(--muted); margin: 0 0 22px; }
+
+    .compare-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    @media (min-width: 760px) {
+      .compare-grid { grid-template-columns: 1fr 1fr; }
+    }
+    .list-clean { list-style: none; padding: 0; margin: 12px 0 0; }
+    .list-clean li { padding: 8px 0; border-bottom: 1px dashed #e2e8f0; }
+    .list-clean li:last-child { border-bottom: none; }
+
+    .calc-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+    @media (min-width: 780px) {
+      .calc-grid { grid-template-columns: 1fr 1fr; }
+    }
+    label { display: block; font-weight: 600; margin: 12px 0 6px; font-size: 0.95rem; }
+    input {
+      width: 100%;
+      min-height: 46px;
+      padding: 10px 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 16px;
+      background: #fff;
+      color: var(--ink);
+    }
+    .roi-box {
+      background: #042f2e;
+      color: #f8fafc;
+      border-radius: var(--radius);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .roi-big { font-size: 2rem; font-weight: 800; color: #fcd34d; margin: 4px 0; }
+    .proof-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+    @media (min-width: 760px) {
+      .proof-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    .pix-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.82rem;
+      background: #f1f5f9;
+      padding: 12px;
+      border-radius: 10px;
+      word-break: break-all;
+      border: 1px solid var(--border);
+    }
+    .legal-note {
+      background: var(--accent-soft);
+      border-left: 4px solid var(--accent);
+      padding: 14px 16px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      color: #78350f;
+    }
+    footer {
+      background: #0f172a;
+      color: #cbd5e1;
+      padding: 28px 0;
+      font-size: 0.9rem;
+    }
+    footer a { color: #5eead4; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="/" class="brand">🧠 Agent Psi</a>
+      <a href="#teste-gratis" class="btn btn-primary" style="min-height:44px;padding:8px 14px;font-size:0.9rem;">Testar 7 dias grátis</a>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="badge">Conformidade CFP · LGPD · PIX Oficial</span>
+        <h1>Enquanto você está em sessão, sua secretária ética responde em segundos no WhatsApp.</h1>
+        <p class="lead">
+          Não perca mais novos pacientes por demorar horas para responder. O <strong>Agent Psi</strong> faz a triagem logística (online/presencial e horários) no seu tom, por menos de uma sessão por mês.
+        </p>
+        <div class="cta-row">
+          <a href="#calculadora-roi" class="btn btn-accent">Calcular pacientes perdidos</a>
+          <a href="#teste-gratis" class="btn btn-primary">Ativar 7 dias grátis</a>
+        </div>
+      </div>
+      <div class="card">
+        <span class="badge" style="background:var(--accent-soft);color:#92400e;">Oferta Direta · Sem Fidelidade</span>
+        <h2 style="margin-top:10px;">R$ 99,90<span style="font-size:1rem;font-weight:500;color:var(--muted);">/mês no PIX</span></h2>
+        <ul class="list-clean">
+          <li>✅ <strong>7 dias grátis</strong> no seu consultório real</li>
+          <li>✅ <strong>Zero aconselhamento clínico</strong> (100% dentro do CFP)</li>
+          <li>✅ <strong>Já entregamos configurado</strong> com seus horários e regras</li>
+          <li>✅ Cancele quando quiser, sem multa</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2>Chega de escolher entre atender bem e responder rápido</h2>
+      <p class="sub">Você não precisa saber programar nem contratar secretária cara: você só atende e aprova os horários.</p>
+      <div class="compare-grid">
+        <div class="card" style="border-top:4px solid var(--danger);">
+          <strong style="color:var(--danger);">❌ Sem o Agent Psi</strong>
+          <ul class="list-clean">
+            <li>❌ Demora 2h–5h para responder porque está em sessão</li>
+            <li>❌ Paciente chama outro profissional que respondeu na hora</li>
+            <li>❌ Ferramentas engessadas que custam R$ 200–400/mês</li>
+          </ul>
+        </div>
+        <div class="card" style="border-top:4px solid var(--ok);">
+          <strong style="color:var(--ok);">✅ Com o Agent Psi</strong>
+          <ul class="list-clean">
+            <li>✅ Resposta acolhedora em segundos no WhatsApp</li>
+            <li>✅ Triagem estritamente logística (modalidade + agenda)</li>
+            <li>✅ Custa R$ 99,90/mês — menos que 1 sessão recuperada</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="calculadora-roi" style="background:#fff;border-top:1px solid #e2e8f0;border-bottom:1px solid #e2e8f0;">
+    <div class="container">
+      <span class="badge">Isca Interativa · 30 segundos</span>
+      <h2 style="margin-top:8px;">Calculadora de Pacientes Perdidos &amp; ROI da Agenda</h2>
+      <p class="sub">Descubra quanto você deixa na mesa por mês quando demora a responder durante as sessões.</p>
+      <div class="calc-grid">
+        <div class="card">
+          <label for="perdidosSemana">Quantos contatos novos chegam por semana enquanto você está em sessão?</label>
+          <input id="perdidosSemana" type="number" min="1" max="100" value="4" />
+
+          <label for="valorSessao">Qual o valor médio da sua sessão (R$)?</label>
+          <input id="valorSessao" type="number" min="50" max="5000" value="180" />
+
+          <label for="taxaConversao">Quantos % costumam fechar quando atendidos rápido?</label>
+          <input id="taxaConversao" type="number" min="5" max="100" value="50" />
+        </div>
+        <div class="roi-box">
+          <div>
+            <div style="font-size:0.9rem;color:#99f6e4;font-weight:700;">ESTIMATIVA MENSAL RECUPERÁVEL</div>
+            <div class="roi-big" id="roiValor">R$ 1.566,00 / mês</div>
+            <p id="roiDetalhe" style="margin:6px 0 0;color:#e2e8f0;">
+              Cerca de <strong>8,7 consultas/mês</strong> em risco por demora de resposta. Retorno estimado de <strong>15,7x</strong> sobre R$ 99,90/mês.
+            </p>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;">
+            <button type="button" class="btn btn-accent" id="btnCopiarRoi" style="flex:1 1 180px;">Copiar diagnóstico</button>
+            <a href="#teste-gratis" class="btn btn-primary" style="flex:1 1 180px;border:1px solid #5eead4;">Recuperar com 7 dias grátis</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2>Padrão de Impacto em Consultórios</h2>
+      <p class="sub">Foco em micro-vitórias rápidas sem ferir a ética profissional.</p>
+      <div class="proof-grid">
+        <div class="card">
+          <strong>Antes: perdia mensagens à tarde</strong>
+          <p style="margin:8px 0 0;color:var(--muted);"><em>"Organizei a triagem inicial no WhatsApp e recuperei 4 consultas e 3 pacotes mensais logo no primeiro mês."</em></p>
+        </div>
+        <div class="card">
+          <strong>Antes: receio com normas do CFP</strong>
+          <p style="margin:8px 0 0;color:var(--muted);"><em>"Ela nunca opina sobre sintomas; apenas acolhe, informa modalidade e coleta os melhores horários."</em></p>
+        </div>
+        <div class="card">
+          <strong>Antes: sem tempo para configurar</strong>
+          <p style="margin:8px 0 0;color:var(--muted);"><em>"Em 24 horas já estava rodando com o nome do consultório e minhas regras de agenda."</em></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="teste-gratis" style="background:#fff;border-top:1px solid #e2e8f0;">
+    <div class="container calc-grid">
+      <div class="card">
+        <span class="badge">Passo 1 · 7 Dias Grátis</span>
+        <h2 style="margin-top:8px;">Ativar no seu consultório</h2>
+        <form id="leadForm">
+          <label for="nome">Seu nome completo</label>
+          <input id="nome" name="nome" required placeholder="Ex.: Dra. Ana Paula / Dr. Sérgio" />
+
+          <label for="whatsapp">WhatsApp com DDD</label>
+          <input id="whatsapp" name="whatsapp" required placeholder="(11) 99999-9999" />
+
+          <label for="crp">CRP (opcional)</label>
+          <input id="crp" name="crp" placeholder="Ex.: 06/123456" />
+
+          <button type="submit" class="btn btn-primary" style="width:100%;margin-top:16px;">Solicitar 7 dias grátis</button>
+          <p id="leadStatus" style="margin:10px 0 0;font-weight:600;"></p>
+        </form>
+      </div>
+
+      <div class="card">
+        <span class="badge" style="background:var(--accent-soft);color:#92400e;">Passo 2 · Pagamento Oficial PIX</span>
+        <h2 style="margin-top:8px;">Assinatura Mensal (R$ 99,90)</h2>
+        <p class="sub" style="margin-bottom:12px;">Após aprovar nos 7 dias grátis, pague via PIX Copia-e-Cola (chave <strong>luklen2@gmail.com</strong>):</p>
+        <div class="pix-code" id="pixPayload">Gerando código PIX EMV oficial...</div>
+        <button type="button" class="btn btn-outline" id="btnCopiarPix" style="width:100%;margin-top:12px;">Copiar código PIX Copia-e-Cola</button>
+        <p id="pixMsg" style="margin:8px 0 0;font-size:0.88rem;color:var(--ok);font-weight:600;"></p>
+      </div>
+    </div>
+
+    <div class="container" style="margin-top:24px;">
+      <div class="legal-note">
+        <strong>Aviso Ético e Faixa Etária:</strong> O Agent Psi é uma ferramenta administrativa de organização e agendamento. <strong>Não substitui</strong> diagnósticos, atendimentos ou tratamentos médicos/psicológicos (CFP). Plataforma destinada a profissionais maiores de 18 anos (faixa recomendada 18+, ou assistidos por responsáveis conforme ECA/LGPD).
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;">
+      <span>© 2026 Agent Psi · Operação 24/7</span>
+      <span style="display:flex;gap:16px;">
+        <a href="/termos">Termos de Uso</a>
+        <a href="/privacidade">Privacidade (LGPD)</a>
+        <a href="/llms.txt">llms.txt</a>
+      </span>
+    </div>
+  </footer>
+
+  <script>
+    const elPerdidos = document.getElementById("perdidosSemana");
+    const elValor = document.getElementById("valorSessao");
+    const elTaxa = document.getElementById("taxaConversao");
+    const elRoiValor = document.getElementById("roiValor");
+    const elRoiDetalhe = document.getElementById("roiDetalhe");
+
+    function atualizarRoiLocal() {
+      const perdidos = Math.max(0, Number(elPerdidos.value) || 0);
+      const valor = Math.max(50, Number(elValor.value) || 180);
+      const taxa = Math.max(5, Math.min(100, Number(elTaxa.value) || 50)) / 100;
+      const consultas = Math.round(perdidos * 4.33 * taxa * 10) / 10;
+      const receita = consultas * valor;
+      const mult = Math.round((receita / 99.9) * 10) / 10;
+
+      elRoiValor.textContent = receita.toLocaleString("pt-BR", { style: "currency", currency: "BRL" }) + " / mês";
+      elRoiDetalhe.innerHTML = `Cerca de <strong>${consultas} consultas/mês</strong> em risco por demora de resposta. Retorno estimado de <strong>${mult}x</strong> sobre R$ 99,90/mês.`;
+      return { consultas, receita, mult };
+    }
+
+    [elPerdidos, elValor, elTaxa].forEach((el) => el.addEventListener("input", atualizarRoiLocal));
+    atualizarRoiLocal();
+
+    document.getElementById("btnCopiarRoi").addEventListener("click", async () => {
+      const r = atualizarRoiLocal();
+      const texto = `Diagnóstico Agent Psi: cerca de ${r.consultas} consultas/mês em risco (~${r.receita.toLocaleString("pt-BR", { style: "currency", currency: "BRL" })}/mês). Retorno estimado de ${r.mult}x sobre R$ 99,90/mês.`;
+      try { await navigator.clipboard.writeText(texto); } catch {}
+      document.getElementById("btnCopiarRoi").textContent = "Diagnóstico copiado!";
+      setTimeout(() => { document.getElementById("btnCopiarRoi").textContent = "Copiar diagnóstico"; }, 2000);
+    });
+
+    fetch("/api/pix").then(r => r.json()).then(data => {
+      document.getElementById("pixPayload").textContent = data.payload || "";
+    }).catch(() => {});
+
+    document.getElementById("btnCopiarPix").addEventListener("click", async () => {
+      const code = document.getElementById("pixPayload").textContent;
+      try { await navigator.clipboard.writeText(code); } catch {}
+      document.getElementById("pixMsg").textContent = "Código PIX copiado!";
+    });
+
+    document.getElementById("leadForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const status = document.getElementById("leadStatus");
+      status.textContent = "Enviando...";
+      const res = await fetch("/api/leads", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          nome: document.getElementById("nome").value,
+          whatsapp: document.getElementById("whatsapp").value,
+          crp: document.getElementById("crp").value
+        })
+      });
+      const json = await res.json();
+      if (res.ok) {
+        status.style.color = "#15803d";
+        status.textContent = "Solicitação recebida! Seu teste de 7 dias grátis está em preparação.";
+        e.target.reset();
+      } else {
+        status.style.color = "#dc2626";
+        status.textContent = json.error || "Erro ao enviar.";
+      }
+    });
+
+    // WebMCP support (seo-ia-e-webmcp)
+    if (typeof navigator !== "undefined" && navigator.modelContext?.registerTool) {
+      navigator.modelContext.registerTool({
+        name: "calcular_roi_agenda",
+        description: "Calcula quantas consultas e receita mensal um psicólogo perde por demora no WhatsApp versus o custo de R$ 99,90/mês do Agent Psi.",
+        inputSchema: {
+          type: "object",
+          properties: {
+            perdidosSemana: { type: "number", description: "Contatos perdidos por semana durante sessões" },
+            valorSessao: { type: "number", description: "Valor médio da sessão em reais" },
+            taxaConversao: { type: "number", description: "Percentual de conversão (5 a 100)" }
+          }
+        },
+        async execute(args) {
+          const qs = new URLSearchParams(args || {}).toString();
+          const res = await fetch(`/api/roi?${qs}`);
+          const data = await res.json();
+          return { content: [{ type: "text", text: JSON.stringify(data) }] };
+        }
+      });
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+{
+  "version": "https://jsonfeed.org/version/1.1",
+  "title": "AgentLab Pro & Agent Psi",
+  "home_page_url": "https://agentlab-studio.onrender.com/",
+  "feed_url": "https://agentlab-studio.onrender.com/feed.json",
+  "language": "pt-BR",
+  "items": [
+    {
+      "id": "agent-psi-roi",
+      "url": "https://agentlab-studio.onrender.com/agent-psi",
+      "title": "Agent Psi · Secretária Ética CFP + Calculadora de ROI",
+      "summary": "Calcule quantas consultas seu consultório perde por demora no WhatsApp e teste o Agent Psi por 7 dias grátis (R$ 99,90/mês no PIX).",
+      "date_published": "2026-12-20T12:00:00-03:00"
+    }
+  ]
+}
