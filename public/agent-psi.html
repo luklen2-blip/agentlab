@@ -312,20 +312,23 @@
 
   <section class="section">
     <div class="container">
-      <h2>Padrão de Impacto em Consultórios</h2>
-      <p class="sub">Foco em micro-vitórias rápidas sem ferir a ética profissional.</p>
+      <h2>Exemplos de Aplicação em Consultórios</h2>
+      <p class="sub">Cenários ilustrativos de uso prático — respeitando 100% as normas do CFP (sem aconselhamento clínico).</p>
       <div class="proof-grid">
         <div class="card">
-          <strong>Antes: perdia mensagens à tarde</strong>
-          <p style="margin:8px 0 0;color:var(--muted);"><em>"Organizei a triagem inicial no WhatsApp e recuperei 4 consultas e 3 pacotes mensais logo no primeiro mês."</em></p>
+          <span class="badge" style="margin-bottom:8px;">Exemplo ilustrativo de uso</span><br />
+          <strong>Cenário: perdia mensagens à tarde</strong>
+          <p style="margin:8px 0 0;color:var(--muted);">Triagem inicial respondida em segundos no WhatsApp, recuperando consultas que antes fechavam com outro consultório.</p>
         </div>
         <div class="card">
-          <strong>Antes: receio com normas do CFP</strong>
-          <p style="margin:8px 0 0;color:var(--muted);"><em>"Ela nunca opina sobre sintomas; apenas acolhe, informa modalidade e coleta os melhores horários."</em></p>
+          <span class="badge" style="margin-bottom:8px;">Exemplo ilustrativo de uso</span><br />
+          <strong>Cenário: receio com normas do CFP</strong>
+          <p style="margin:8px 0 0;color:var(--muted);">A secretária nunca opina sobre sintomas; apenas acolhe com educação, informa modalidade e coleta os melhores horários.</p>
         </div>
         <div class="card">
-          <strong>Antes: sem tempo para configurar</strong>
-          <p style="margin:8px 0 0;color:var(--muted);"><em>"Em 24 horas já estava rodando com o nome do consultório e minhas regras de agenda."</em></p>
+          <span class="badge" style="margin-bottom:8px;">Exemplo ilustrativo de uso</span><br />
+          <strong>Cenário: sem tempo para configurar</strong>
+          <p style="margin:8px 0 0;color:var(--muted);">Entrega já configurada com o nome do consultório, turnos disponíveis e regras de agenda em até 24 horas.</p>
         </div>
       </div>
     </div>
@@ -334,7 +337,7 @@
   <section class="section" id="teste-gratis" style="background:#fff;border-top:1px solid #e2e8f0;">
     <div class="container calc-grid">
       <div class="card">
-        <span class="badge">Passo 1 · 7 Dias Grátis</span>
+        <span class="badge">7 Dias Grátis · Sem Cartão</span>
         <h2 style="margin-top:8px;">Ativar no seu consultório</h2>
         <form id="leadForm">
           <label for="nome">Seu nome completo</label>
@@ -348,16 +351,24 @@
 
           <button type="submit" class="btn btn-primary" style="width:100%;margin-top:16px;">Solicitar 7 dias grátis</button>
           <p id="leadStatus" style="margin:10px 0 0;font-weight:600;"></p>
+          <div id="leadActions" style="display:none;margin-top:10px;gap:8px;flex-wrap:wrap;">
+            <a id="leadMailto" href="mailto:luklen2@gmail.com" class="btn btn-outline" style="flex:1 1 180px;">Enviar por e-mail agora</a>
+          </div>
         </form>
       </div>
 
       <div class="card">
-        <span class="badge" style="background:var(--accent-soft);color:#92400e;">Passo 2 · Pagamento Oficial PIX</span>
-        <h2 style="margin-top:8px;">Assinatura Mensal (R$ 99,90)</h2>
-        <p class="sub" style="margin-bottom:12px;">Após aprovar nos 7 dias grátis, pague via PIX Copia-e-Cola (chave <strong>luklen2@gmail.com</strong>):</p>
-        <div class="pix-code" id="pixPayload">Gerando código PIX EMV oficial...</div>
-        <button type="button" class="btn btn-outline" id="btnCopiarPix" style="width:100%;margin-top:12px;">Copiar código PIX Copia-e-Cola</button>
-        <p id="pixMsg" style="margin:8px 0 0;font-size:0.88rem;color:var(--ok);font-weight:600;"></p>
+        <span class="badge" style="background:var(--accent-soft);color:#92400e;">Sem Fidelidade · Pós-teste</span>
+        <h2 style="margin-top:8px;">Como funciona após os 7 dias</h2>
+        <p class="sub" style="margin-bottom:12px;">Você testa primeiro no consultório real. Só se aprovar, assina por <strong>R$ 99,90/mês</strong> no PIX (chave <strong>luklen2@gmail.com</strong>).</p>
+        <details style="border:1px solid #e2e8f0;border-radius:12px;padding:12px;background:#f8fafc;">
+          <summary style="cursor:pointer;font-weight:700;color:var(--primary-dark);">Já testou e quer pagar agora? Ver código PIX Copia-e-Cola</summary>
+          <div style="margin-top:12px;">
+            <div class="pix-code" id="pixPayload"></div>
+            <button type="button" class="btn btn-outline" id="btnCopiarPix" style="width:100%;margin-top:12px;">Copiar código PIX Copia-e-Cola</button>
+            <p id="pixMsg" style="margin:8px 0 0;font-size:0.88rem;color:var(--ok);font-weight:600;"></p>
+          </div>
+        </details>
       </div>
     </div>
 
@@ -410,8 +421,30 @@
       setTimeout(() => { document.getElementById("btnCopiarRoi").textContent = "Copiar diagnóstico"; }, 2000);
     });
 
+    function crc16Client(payload) {
+      let crc = 0xffff;
+      for (let i = 0; i < payload.length; i++) {
+        crc ^= payload.charCodeAt(i) << 8;
+        for (let j = 0; j < 8; j++) {
+          crc = (crc & 0x8000) !== 0 ? ((crc << 1) ^ 0x1021) & 0xffff : (crc << 1) & 0xffff;
+        }
+      }
+      return crc.toString(16).toUpperCase().padStart(4, "0");
+    }
+    function tlvClient(id, val) {
+      const s = String(val);
+      return id + String(s.length).padStart(2, "0") + s;
+    }
+    function buildPixLocal() {
+      const mai = tlvClient("26", tlvClient("00", "br.gov.bcb.pix") + tlvClient("01", "luklen2@gmail.com"));
+      const body = tlvClient("00", "01") + mai + tlvClient("52", "0000") + tlvClient("53", "986") + tlvClient("54", "99.90") + tlvClient("58", "BR") + tlvClient("59", "AGENT PSI") + tlvClient("60", "SAO PAULO") + tlvClient("62", tlvClient("05", "AGENTPSI01")) + "6304";
+      return body + crc16Client(body);
+    }
+
+    // Garante codigo PIX pronto instantaneamente mesmo antes do fetch
+    document.getElementById("pixPayload").textContent = buildPixLocal();
     fetch("/api/pix").then(r => r.json()).then(data => {
-      document.getElementById("pixPayload").textContent = data.payload || "";
+      if (data && data.payload) document.getElementById("pixPayload").textContent = data.payload;
     }).catch(() => {});
 
     document.getElementById("btnCopiarPix").addEventListener("click", async () => {
@@ -423,24 +456,35 @@
     document.getElementById("leadForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       const status = document.getElementById("leadStatus");
-      status.textContent = "Enviando...";
-      const res = await fetch("/api/leads", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          nome: document.getElementById("nome").value,
-          whatsapp: document.getElementById("whatsapp").value,
-          crp: document.getElementById("crp").value
-        })
-      });
-      const json = await res.json();
-      if (res.ok) {
-        status.style.color = "#15803d";
-        status.textContent = "Solicitação recebida! Seu teste de 7 dias grátis está em preparação.";
-        e.target.reset();
-      } else {
+      const actions = document.getElementById("leadActions");
+      const mailto = document.getElementById("leadMailto");
+      const nome = document.getElementById("nome").value.trim();
+      const whatsapp = document.getElementById("whatsapp").value.trim();
+      const crp = document.getElementById("crp").value.trim();
+
+      status.style.color = "#0f172a";
+      status.textContent = "Registrando solicitação...";
+      try {
+        const res = await fetch("/api/leads", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ nome, whatsapp, crp })
+        });
+        const json = await res.json();
+        if (res.ok && json.ok) {
+          status.style.color = "#15803d";
+          status.textContent = "Solicitação registrada! Seu teste de 7 dias grátis está em preparação.";
+          const msg = `Olá! Quero ativar os 7 dias grátis do Agent Psi.%0ANome: ${encodeURIComponent(nome)}%0AWhatsApp: ${encodeURIComponent(whatsapp)}%0ACRP: ${encodeURIComponent(crp || "Não informado")}`;
+          mailto.href = `mailto:luklen2@gmail.com?subject=${encodeURIComponent("Ativação 7 dias grátis - Agent Psi")}&body=${msg}`;
+          actions.style.display = "flex";
+          e.target.reset();
+        } else {
+          status.style.color = "#dc2626";
+          status.textContent = json.error || "Erro ao enviar.";
+        }
+      } catch {
         status.style.color = "#dc2626";
-        status.textContent = json.error || "Erro ao enviar.";
+        status.textContent = "Não foi possível conectar ao servidor. Tente novamente.";
       }
     });
 
