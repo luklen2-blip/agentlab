@@ -138,6 +138,16 @@ function resolveStaticPath(pathname) {
       if (fs.existsSync(p)) return p;
     }
   }
+  if (
+    safePath === "/agent-psi/configurar" ||
+    safePath === "/agent-psi/configurar/" ||
+    safePath === "agent-psi/configurar"
+  ) {
+    for (const root of searchRoots) {
+      const p = path.join(root, "agent-psi-configurar.html");
+      if (fs.existsSync(p)) return p;
+    }
+  }
 
   for (const root of searchRoots) {
     const candidate = path.join(root, safePath);
@@ -294,6 +304,79 @@ const server = http.createServer((req, res) => {
       } catch (e) {
         res.writeHead(400, { "Content-Type": "application/json; charset=utf-8" });
         res.end(JSON.stringify({ error: "JSON inválido." }));
+      }
+    });
+    return;
+  }
+
+  // 1e. GET/POST /api/agent-psi/config (Configuração da secretária ética Agent Psi)
+  if (pathname === "/api/agent-psi/config" && req.method === "GET") {
+    const cfgFile = path.join(__dirname, "data", "agent-psi-configs.json");
+    let configs = [];
+    if (fs.existsSync(cfgFile)) {
+      try { configs = JSON.parse(fs.readFileSync(cfgFile, "utf8")); } catch {}
+    }
+    const latest = configs.length ? configs[configs.length - 1] : null;
+    res.writeHead(200, { "Content-Type": "application/json; charset=utf-8" });
+    res.end(JSON.stringify({ ok: true, config: latest }));
+    return;
+  }
+
+  if (pathname === "/api/agent-psi/config" && req.method === "POST") {
+    let body = "";
+    req.on("data", (chunk) => {
+      if (body.length < 131072) body += chunk;
+    });
+    req.on("end", () => {
+      try {
+        const d = JSON.parse(body || "{}");
+        const nome = String(d.nome || "").trim().slice(0, 120);
+        const whatsapp = String(d.whatsapp || "").trim().slice(0, 32);
+        const consultorio = String(d.consultorio || "").trim().slice(0, 120);
+        const modalidades = Array.isArray(d.modalidades) ? d.modalidades.filter(Boolean) : [];
+        const dias = Array.isArray(d.dias) ? d.dias : [];
+
+        if (!nome || !whatsapp || !consultorio || modalidades.length === 0 || dias.length === 0) {
+          res.writeHead(400, { "Content-Type": "application/json; charset=utf-8" });
+          res.end(JSON.stringify({ error: "Preencha nome, WhatsApp, consultório, ao menos 1 modalidade e 1 dia de atendimento." }));
+          return;
+        }
+
+        const config = {
+          id: "cfg_" + Date.now(),
+          nome,
+          crp: String(d.crp || "").trim().slice(0, 40),
+          whatsapp,
+          consultorio,
+          modalidades,
+          endereco: String(d.endereco || "").trim().slice(0, 200),
+          valorSessao: Number(d.valorSessao) || 0,
+          informarValor: Boolean(d.informarValor),
+          duracaoMin: Number(d.duracaoMin) || 50,
+          almoco: String(d.almoco || "").trim().slice(0, 40),
+          dias,
+          tom: String(d.tom || "Acolhedor").trim().slice(0, 40),
+          observacoes: String(d.observacoes || "").trim().slice(0, 600),
+          atualizado_em: new Date().toISOString(),
+        };
+
+        const dataDir = path.join(__dirname, "data");
+        fs.mkdirSync(dataDir, { recursive: true });
+        const cfgFile = path.join(dataDir, "agent-psi-configs.json");
+        let configs = [];
+        if (fs.existsSync(cfgFile)) {
+          try { configs = JSON.parse(fs.readFileSync(cfgFile, "utf8")); } catch {}
+        }
+        configs.push(config);
+        fs.writeFileSync(cfgFile + ".tmp", JSON.stringify(configs, null, 2), "utf8");
+        fs.renameSync(cfgFile + ".tmp", cfgFile);
+        console.log("[CONFIG AGENT PSI]", JSON.stringify({ id: config.id, consultorio: config.consultorio }));
+
+        res.writeHead(201, { "Content-Type": "application/json; charset=utf-8" });
+        res.end(JSON.stringify({ ok: true, id: config.id, config }));
+      } catch (e) {
+        res.writeHead(400, { "Content-Type": "application/json; charset=utf-8" });
+        res.end(JSON.stringify({ error: "Dados inválidos." }));
       }
     });
     return;

@@ -175,6 +175,57 @@ async function runTests() {
     req.end();
   });
 
+  // 6. Teste da Rota e API de Configuração Agent Psi
+  console.log(`\n[6] Teste de /agent-psi/configurar e /api/agent-psi/config`);
+  await new Promise(resolve => {
+    http.get(`http://127.0.0.1:${testPort}/agent-psi/configurar`, res => {
+      assert(res.statusCode === 200, 'GET /agent-psi/configurar retorna HTTP 200');
+      let html = '';
+      res.on('data', c => { html += c; });
+      res.on('end', () => {
+        assert(html.includes('Configure a sua Secretária Ética'), 'Página /agent-psi/configurar renderizou corretamente');
+        resolve();
+      });
+    });
+  });
+
+  const cfgPayload = JSON.stringify({
+    nome: 'Dr. Sérgio Teste',
+    crp: '06/123456',
+    whatsapp: '(11) 99999-9999',
+    consultorio: 'Consultório Teste',
+    modalidades: ['Online'],
+    valorSessao: 180,
+    informarValor: true,
+    duracaoMin: 50,
+    dias: [{ dia: 'Seg', inicio: '08:00', fim: '18:00' }],
+    tom: 'Acolhedor'
+  });
+
+  await new Promise(resolve => {
+    const req = http.request({
+      hostname: '127.0.0.1',
+      port: testPort,
+      path: '/api/agent-psi/config',
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Content-Length': Buffer.byteLength(cfgPayload)
+      }
+    }, res => {
+      assert(res.statusCode === 201, 'POST /api/agent-psi/config retorna HTTP 201');
+      let data = '';
+      res.on('data', c => { data += c; });
+      res.on('end', () => {
+        const json = JSON.parse(data);
+        assert(json.ok === true, 'Configuração Agent Psi salva com sucesso');
+        resolve();
+      });
+    });
+    req.write(cfgPayload);
+    req.end();
+  });
+
   console.log(`\n=======================================================`);
   console.log(` RESULTADO FINAL DOS TESTES`);
   console.log(` Total Aprovados : ${testsPassed}`);

@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Configurar Secretária · Agent Psi</title>
+  <meta name="description" content="Configure os dados, horários, modalidades e regras éticas CFP da sua secretária virtual Agent Psi no WhatsApp." />
+  <style>
+    :root {
+      --bg: #f4f7f6;
+      --surface: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --accent: #f59e0b;
+      --accent-soft: #fef3c7;
+      --danger: #dc2626;
+      --ok: #15803d;
+      --ok-soft: #dcfce7;
+      --border: #cbd5e1;
+      --radius: 16px;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      overflow-x: hidden;
+    }
+    .container { max-width: 1040px; margin: 0 auto; padding: 0 16px; }
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid #e2e8f0;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 0;
+    }
+    .brand {
+      font-weight: 800;
+      font-size: 1.15rem;
+      color: var(--primary-dark);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .badge {
+      background: var(--ok-soft);
+      color: var(--ok);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      display: inline-block;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      padding: 12px 20px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 1rem;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: transform .12s ease, background .15s ease;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-accent { background: var(--accent); color: #0f172a; }
+    .btn-outline { background: #fff; color: var(--primary-dark); border: 2px solid var(--primary); }
+
+    .hero-mini {
+      padding: 28px 0 22px;
+      background: linear-gradient(135deg, #ecfdf5 0%, #f8fafc 65%, #fffbeb 100%);
+      border-bottom: 1px solid #e2e8f0;
+    }
+    h1 {
+      font-size: clamp(1.55rem, 3.5vw, 2.15rem);
+      line-height: 1.2;
+      margin: 10px 0 8px;
+      color: #042f2e;
+    }
+    .sub { color: var(--muted); margin: 0; }
+    .section { padding: 28px 0 48px; }
+    .layout-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+    @media (min-width: 880px) {
+      .layout-grid { grid-template-columns: 1.25fr 0.75fr; }
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid #e2e8f0;
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.05);
+      margin-bottom: 16px;
+    }
+    .card h2 {
+      font-size: 1.15rem;
+      margin: 0 0 12px;
+      color: #042f2e;
+      border-bottom: 1px solid #f1f5f9;
+      padding-bottom: 8px;
+    }
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    @media (min-width: 600px) {
+      .row-2 { grid-template-columns: 1fr 1fr; }
+    }
+    label { display: block; font-weight: 600; margin: 10px 0 6px; font-size: 0.92rem; }
+    input[type="text"], input[type="tel"], input[type="number"], input[type="time"], select, textarea {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 16px;
+      font-family: inherit;
+      background: #fff;
+      color: var(--ink);
+    }
+    textarea { min-height: 88px; resize: vertical; }
+    .check-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 8px;
+    }
+    .check-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 8px 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #f8fafc;
+      cursor: pointer;
+      font-weight: 600;
+      margin: 0;
+    }
+    .check-pill input { width: 18px; height: 18px; accent-color: var(--primary); }
+
+    .day-row {
+      display: grid;
+      grid-template-columns: 110px 1fr 1fr;
+      gap: 8px;
+      align-items: center;
+      padding: 8px 0;
+      border-bottom: 1px dashed #e2e8f0;
+    }
+    .day-row:last-child { border-bottom: none; }
+    @media (max-width: 480px) {
+      .day-row { grid-template-columns: 1fr; }
+    }
+
+    .wa-preview {
+      background: #e5ddd5;
+      border-radius: 14px;
+      padding: 14px;
+      border: 1px solid #cbd5e1;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .wa-bubble {
+      max-width: 92%;
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 0.92rem;
+      line-height: 1.45;
+    }
+    .wa-in { background: #fff; align-self: flex-start; border-top-left-radius: 2px; }
+    .wa-out { background: #dcf8c6; align-self: flex-end; border-top-right-radius: 2px; white-space: pre-line; }
+
+    .prompt-box {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.82rem;
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 14px;
+      border-radius: 12px;
+      white-space: pre-wrap;
+      max-height: 260px;
+      overflow-y: auto;
+    }
+    .legal-note {
+      background: var(--accent-soft);
+      border-left: 4px solid var(--accent);
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      color: #78350f;
+      margin-top: 12px;
+    }
+    footer {
+      background: #0f172a;
+      color: #cbd5e1;
+      padding: 24px 0;
+      font-size: 0.9rem;
+    }
+    footer a { color: #5eead4; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="/agent-psi" class="brand">🧠 Agent Psi</a>
+      <a href="/agent-psi" class="btn btn-outline" style="min-height:42px;padding:8px 14px;font-size:0.9rem;">← Voltar à página</a>
+    </div>
+  </header>
+
+  <section class="hero-mini">
+    <div class="container">
+      <span class="badge">Configuração Rápida · Conformidade CFP &amp; LGPD</span>
+      <h1>Configure a sua Secretária Ética no WhatsApp</h1>
+      <p class="sub">Preencha seus dados, modalidades, horários e tom de voz. O sistema gera automaticamente o comportamento da secretária e o prompt pronto para o n8n.</p>
+    </div>
+  </section>
+
+  <main class="section">
+    <div class="container layout-grid">
+      <form id="configForm">
+        <!-- 1. Identificação -->
+        <div class="card">
+          <h2>1. Identificação do Profissional</h2>
+          <div class="row-2">
+            <div>
+              <label for="nome">Nome completo *</label>
+              <input id="nome" type="text" required placeholder="Ex.: Dr. Sérgio Almeida" />
+            </div>
+            <div>
+              <label for="crp">CRP (opcional)</label>
+              <input id="crp" type="text" placeholder="Ex.: 06/123456" />
+            </div>
+          </div>
+          <div class="row-2">
+            <div>
+              <label for="whatsapp">WhatsApp com DDD *</label>
+              <input id="whatsapp" type="tel" required placeholder="(11) 99999-9999" />
+            </div>
+            <div>
+              <label for="consultorio">Nome do consultório *</label>
+              <input id="consultorio" type="text" required placeholder="Ex.: Consultório Espaço Mente" />
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. Atendimento -->
+        <div class="card">
+          <h2>2. Modalidade e Valores</h2>
+          <label>Modalidades de atendimento *</label>
+          <div class="check-row">
+            <label class="check-pill"><input type="checkbox" id="modOnline" value="Online" checked /> Online</label>
+            <label class="check-pill"><input type="checkbox" id="modPresencial" value="Presencial" /> Presencial</label>
+          </div>
+
+          <div id="enderecoWrap" style="display:none;">
+            <label for="endereco">Endereço ou bairro (se presencial)</label>
+            <input id="endereco" type="text" placeholder="Ex.: Av. Paulista, 1000 - Bela Vista, São Paulo/SP" />
+          </div>
+
+          <div class="row-2" style="align-items:end;">
+            <div>
+              <label for="valorSessao">Valor da sessão (R$)</label>
+              <input id="valorSessao" type="number" min="0" step="10" value="180" />
+            </div>
+            <div>
+              <label class="check-pill" style="width:100%;">
+                <input type="checkbox" id="informarValor" checked />
+                Informar valor na primeira triagem?
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Dias e Horários -->
+        <div class="card">
+          <h2>3. Dias e Horários de Atendimento</h2>
+          <div class="row-2">
+            <div>
+              <label for="duracaoMin">Duração padrão da sessão</label>
+              <select id="duracaoMin">
+                <option value="45">45 minutos</option>
+                <option value="50" selected>50 minutos (padrão)</option>
+                <option value="60">60 minutos</option>
+              </select>
+            </div>
+            <div>
+              <label for="almoco">Intervalo de almoço (opcional)</label>
+              <input id="almoco" type="text" placeholder="Ex.: 12:00 às 13:30" />
+            </div>
+          </div>
+
+          <div style="margin:14px 0 8px;padding:12px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;">
+            <strong style="font-size:0.9rem;">Horário padrão rápido (aplicar a todos os dias marcados):</strong>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;align-items:center;">
+              <input id="padraoInicio" type="time" value="08:00" style="width:120px;" />
+              <span>até</span>
+              <input id="padraoFim" type="time" value="18:00" style="width:120px;" />
+              <button type="button" id="btnAplicarPadrao" class="btn btn-outline" style="min-height:44px;padding:8px 14px;font-size:0.88rem;">Aplicar aos dias marcados</button>
+            </div>
+          </div>
+
+          <div id="diasContainer"></div>
+        </div>
+
+        <!-- 4. Regras CFP / Tom de voz -->
+        <div class="card">
+          <h2>4. Regras CFP &amp; Tom de Voz</h2>
+          <label for="tom">Tom de voz da secretária</label>
+          <select id="tom">
+            <option value="Acolhedor" selected>Acolhedor (empático e calmo)</option>
+            <option value="Profissional/Neutro">Profissional / Neutro</option>
+            <option value="Objetivo">Objetivo (direto ao ponto)</option>
+          </select>
+
+          <label for="observacoes">Observações extras (convênios, reembolso, remarcação, etc.)</label>
+          <textarea id="observacoes" placeholder="Ex.: Atendimento particular com emissão de recibo para reembolso pelo convênio. Remarcações com no mínimo 24h de antecedência."></textarea>
+
+          <div class="legal-note">
+            <strong>Conformidade CFP &amp; LGPD:</strong> A secretária é instruída a atuar <strong>exclusivamente na triagem logística</strong> (modalidade, horários e dados para agenda), nunca realizando aconselhamento clínico, diagnóstico ou coleta de relatos íntimos.
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="width:100%;margin-top:16px;">Salvar configuração</button>
+          <p id="saveStatus" style="margin:10px 0 0;font-weight:700;"></p>
+        </div>
+      </form>
+
+      <!-- Coluna Direita: Preview ao vivo + Prompt n8n -->
+      <div>
+        <div class="card" id="confirmCard">
+          <span class="badge" id="previewBadge">Preview ao vivo no WhatsApp</span>
+          <h2 style="margin-top:8px;">Resposta da Secretária</h2>
+          <div class="wa-preview">
+            <div class="wa-bubble wa-in"><strong>Paciente:</strong> Olá! Gostaria de saber como funciona o atendimento e quais horários você tem livres.</div>
+            <div class="wa-bubble wa-out" id="waPreviewText"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <span class="badge" style="background:var(--accent-soft);color:#92400e;">Integração n8n / OpenAI / Claude</span>
+          <h2 style="margin-top:8px;">Prompt do Sistema Gerado</h2>
+          <div class="prompt-box" id="promptOutput"></div>
+          <button type="button" id="btnCopiarPrompt" class="btn btn-accent" style="width:100%;margin-top:12px;">Copiar prompt configurado</button>
+          <p id="copyPromptMsg" style="margin:8px 0 0;font-size:0.88rem;color:var(--ok);font-weight:700;"></p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;">
+      <span>© 2026 Agent Psi · Configuração Ética CFP</span>
+      <span style="display:flex;gap:16px;">
+        <a href="/agent-psi">Página Agent Psi</a>
+        <a href="/termos">Termos de Uso</a>
+        <a href="/privacidade">Privacidade (LGPD)</a>
+      </span>
+    </div>
+  </footer>
+
+  <script>
+    const DIAS_SEMANA = [
+      { id: "Seg", label: "Segunda", checked: true, inicio: "08:00", fim: "18:00" },
+      { id: "Ter", label: "Terça", checked: true, inicio: "08:00", fim: "18:00" },
+      { id: "Qua", label: "Quarta", checked: true, inicio: "08:00", fim: "18:00" },
+      { id: "Qui", label: "Quinta", checked: true, inicio: "08:00", fim: "18:00" },
+      { id: "Sex", label: "Sexta", checked: true, inicio: "08:00", fim: "17:00" },
+      { id: "Sab", label: "Sábado", checked: false, inicio: "08:00", fim: "12:00" }
+    ];
+
+    const diasContainer = document.getElementById("diasContainer");
+    function renderDias(lista) {
+      diasContainer.innerHTML = lista.map((d) => `
+        <div class="day-row">
+          <label class="check-pill" style="margin:0;min-height:42px;padding:6px 10px;">
+            <input type="checkbox" class="dia-check" data-dia="${d.id}" ${d.checked ? "checked" : ""} />
+            <span>${d.label}</span>
+          </label>
+          <input type="time" class="dia-inicio" data-dia="${d.id}" value="${d.inicio}" aria-label="Início ${d.label}" />
+          <input type="time" class="dia-fim" data-dia="${d.id}" value="${d.fim}" aria-label="Fim ${d.label}" />
+        </div>
+      `).join("");
+    }
+    renderDias(DIAS_SEMANA);
+
+    const modOnline = document.getElementById("modOnline");
+    const modPresencial = document.getElementById("modPresencial");
+    const enderecoWrap = document.getElementById("enderecoWrap");
+
+    function toggleEndereco() {
+      enderecoWrap.style.display = modPresencial.checked ? "block" : "none";
+    }
+    modPresencial.addEventListener("change", () => { toggleEndereco(); atualizarPreviewEPrompt(); });
+    modOnline.addEventListener("change", atualizarPreviewEPrompt);
+
+    document.getElementById("btnAplicarPadrao").addEventListener("click", () => {
+      const ini = document.getElementById("padraoInicio").value || "08:00";
+      const fim = document.getElementById("padraoFim").value || "18:00";
+      document.querySelectorAll(".dia-check").forEach((chk) => {
+        if (chk.checked) {
+          const dia = chk.dataset.dia;
+          document.querySelector(`.dia-inicio[data-dia="${dia}"]`).value = ini;
+          document.querySelector(`.dia-fim[data-dia="${dia}"]`).value = fim;
+        }
+      });
+      atualizarPreviewEPrompt();
+    });
+
+    function coletarDados() {
+      const modalidades = [];
+      if (modOnline.checked) modalidades.push("Online");
+      if (modPresencial.checked) modalidades.push("Presencial");
+
+      const dias = [];
+      document.querySelectorAll(".dia-check").forEach((chk) => {
+        if (chk.checked) {
+          const id = chk.dataset.dia;
+          dias.push({
+            dia: id,
+            inicio: document.querySelector(`.dia-inicio[data-dia="${id}"]`).value,
+            fim: document.querySelector(`.dia-fim[data-dia="${id}"]`).value
+          });
+        }
+      });
+
+      return {
+        nome: document.getElementById("nome").value.trim() || "Dr(a). Psicólogo(a)",
+        crp: document.getElementById("crp").value.trim(),
+        whatsapp: document.getElementById("whatsapp").value.trim(),
+        consultorio: document.getElementById("consultorio").value.trim() || "Consultório de Psicologia",
+        modalidades,
+        endereco: document.getElementById("endereco").value.trim(),
+        valorSessao: Number(document.getElementById("valorSessao").value) || 0,
+        informarValor: document.getElementById("informarValor").checked,
+        duracaoMin: Number(document.getElementById("duracaoMin").value) || 50,
+        almoco: document.getElementById("almoco").value.trim(),
+        dias,
+        tom: document.getElementById("tom").value,
+        observacoes: document.getElementById("observacoes").value.trim()
+      };
+    }
+
+    function gerarTextoPreview(d) {
+      const saudacao = d.tom === "Objetivo"
+        ? `Olá! Sou a secretária do ${d.consultorio} (${d.nome}).`
+        : d.tom === "Profissional/Neutro"
+          ? `Olá! Seja bem-vindo(a) ao ${d.consultorio}. Atendemos com ${d.nome}.`
+          : `Olá! Seja muito bem-vindo(a) ao ${d.consultorio}. Será um prazer ajudar no seu agendamento com ${d.nome}.`;
+
+      const mods = d.modalidades.length ? d.modalidades.join(" e ") : "Online";
+      const localTxt = (d.modalidades.includes("Presencial") && d.endereco) ? `\n📍 Presencial em: ${d.endereco}` : "";
+      const valorTxt = (d.informarValor && d.valorSessao > 0) ? `\n💳 Sessão (${d.duracaoMin} min): R$ ${d.valorSessao.toFixed(2).replace(".", ",")}.` : "";
+      const diasTxt = d.dias.length ? d.dias.map((x) => `${x.dia} (${x.inicio}–${x.fim})`).slice(0, 3).join(", ") + (d.dias.length > 3 ? "..." : "") : "A combinar";
+
+      return `${saudacao}\n\nTrabalhamos com atendimento ${mods}.${localTxt}${valorTxt}\n🗓️ Horários: ${diasTxt}\n\nPara agilizar, você prefere qual modalidade e turno (manhã/tarde)?`;
+    }
+
+    function gerarPromptN8n(d) {
+      const diasFmt = d.dias.map((x) => `- ${x.dia}: ${x.inicio} às ${x.fim}`).join("\n") || "- A definir";
+      return [
+        `VOCÊ É A SECRETÁRIA VIRTUAL ADMINISTRATIVA DE "${d.consultorio}" (${d.nome}${d.crp ? " · CRP " + d.crp : ""}).`,
+        `TOM DE VOZ: ${d.tom}.`,
+        ``,
+        `REGRAS ÉTICAS INEGOCIÁVEIS (CFP / LGPD):`,
+        `1. Você NÃO é psicóloga e NÃO faz acolhimento terapêutico, diagnóstico, interpretação de sintomas ou aconselhamento clínico.`,
+        `2. Nunca peça relatos íntimos ou histórico emocional. Se o paciente começar a desabafar, acolha com respeito e direcione apenas para a escolha de horário.`,
+        `3. Atue estritamente na triagem logística: modalidade (${d.modalidades.join(" / ") || "Online"}), turno/dia disponível e nome completo.`,
+        ``,
+        `DADOS DO CONSULTÓRIO:`,
+        `- WhatsApp do profissional: ${d.whatsapp || "Não informado"}`,
+        `- Modalidades: ${d.modalidades.join(", ") || "Online"}`,
+        d.modalidades.includes("Presencial") && d.endereco ? `- Endereço presencial: ${d.endereco}` : null,
+        `- Duração da sessão: ${d.duracaoMin} minutos`,
+        d.almoco ? `- Intervalo de almoço (não agendar): ${d.almoco}` : null,
+        d.informarValor && d.valorSessao > 0 ? `- Valor da sessão (informar na triagem): R$ ${d.valorSessao.toFixed(2)}` : `- Valor: informar apenas se o paciente perguntar diretamente.`,
+        ``,
+        `DIAS E HORÁRIOS:`,
+        diasFmt,
+        d.observacoes ? `\nOBSERVAÇÕES EXTRAS:\n${d.observacoes}` : null
+      ].filter(Boolean).join("\n");
+    }
+
+    function atualizarPreviewEPrompt() {
+      const d = coletarDados();
+      document.getElementById("waPreviewText").textContent = gerarTextoPreview(d);
+      document.getElementById("promptOutput").textContent = gerarPromptN8n(d);
+    }
+
+    document.getElementById("configForm").addEventListener("input", atualizarPreviewEPrompt);
+    document.getElementById("configForm").addEventListener("change", atualizarPreviewEPrompt);
+
+    // Carregar rascunho salvo localmente (se houver)
+    try {
+      const saved = JSON.parse(localStorage.getItem("agent_psi_config") || "null");
+      if (saved) {
+        if (saved.nome) document.getElementById("nome").value = saved.nome;
+        if (saved.crp) document.getElementById("crp").value = saved.crp;
+        if (saved.whatsapp) document.getElementById("whatsapp").value = saved.whatsapp;
+        if (saved.consultorio) document.getElementById("consultorio").value = saved.consultorio;
+        if (Array.isArray(saved.modalidades)) {
+          modOnline.checked = saved.modalidades.includes("Online");
+          modPresencial.checked = saved.modalidades.includes("Presencial");
+          toggleEndereco();
+        }
+        if (saved.endereco) document.getElementById("endereco").value = saved.endereco;
+        if (saved.valorSessao) document.getElementById("valorSessao").value = saved.valorSessao;
+        if (typeof saved.informarValor === "boolean") document.getElementById("informarValor").checked = saved.informarValor;
+        if (saved.duracaoMin) document.getElementById("duracaoMin").value = String(saved.duracaoMin);
+        if (saved.almoco) document.getElementById("almoco").value = saved.almoco;
+        if (saved.tom) document.getElementById("tom").value = saved.tom;
+        if (saved.observacoes) document.getElementById("observacoes").value = saved.observacoes;
+        if (Array.isArray(saved.dias)) {
+          const map = new Map(saved.dias.map((x) => [x.dia, x]));
+          renderDias(DIAS_SEMANA.map((base) => {
+            const hit = map.get(base.id);
+            return hit ? { ...base, checked: true, inicio: hit.inicio, fim: hit.fim } : { ...base, checked: false };
+          }));
+        }
+      }
+    } catch {}
+    atualizarPreviewEPrompt();
+
+    document.getElementById("configForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const status = document.getElementById("saveStatus");
+      const raw = {
+        nome: document.getElementById("nome").value.trim(),
+        crp: document.getElementById("crp").value.trim(),
+        whatsapp: document.getElementById("whatsapp").value.trim(),
+        consultorio: document.getElementById("consultorio").value.trim(),
+        modalidades: [modOnline.checked ? "Online" : null, modPresencial.checked ? "Presencial" : null].filter(Boolean),
+        endereco: document.getElementById("endereco").value.trim(),
+        valorSessao: Number(document.getElementById("valorSessao").value) || 0,
+        informarValor: document.getElementById("informarValor").checked,
+        duracaoMin: Number(document.getElementById("duracaoMin").value) || 50,
+        almoco: document.getElementById("almoco").value.trim(),
+        dias: coletarDados().dias,
+        tom: document.getElementById("tom").value,
+        observacoes: document.getElementById("observacoes").value.trim()
+      };
+
+      if (!raw.nome || !raw.whatsapp || !raw.consultorio || raw.modalidades.length === 0 || raw.dias.length === 0) {
+        status.style.color = "#dc2626";
+        status.textContent = "Preencha nome, WhatsApp, consultório, ao menos 1 modalidade e 1 dia de atendimento.";
+        return;
+      }
+
+      localStorage.setItem("agent_psi_config", JSON.stringify(raw));
+      status.style.color = "#0f172a";
+      status.textContent = "Salvando configuração...";
+
+      try {
+        const res = await fetch("/api/agent-psi/config", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(raw)
+        });
+        const json = await res.json();
+        if (res.ok && json.ok) {
+          status.style.color = "#15803d";
+          status.textContent = "Configuração salva com sucesso! Preview e prompt atualizados ao lado.";
+          document.getElementById("previewBadge").textContent = "Configuração Salva · Preview Atualizado";
+          document.getElementById("confirmCard").scrollIntoView({ behavior: "smooth", block: "nearest" });
+        } else {
+          status.style.color = "#dc2626";
+          status.textContent = json.error || "Erro ao salvar.";
+        }
+      } catch {
+        status.style.color = "#15803d";
+        status.textContent = "Salvo localmente no navegador! Prompt pronto para copiar ao lado.";
+      }
+    });
+
+    document.getElementById("btnCopiarPrompt").addEventListener("click", async () => {
+      const txt = document.getElementById("promptOutput").textContent;
+      try { await navigator.clipboard.writeText(txt); } catch {}
+      document.getElementById("copyPromptMsg").textContent = "Prompt copiado! Pronto para colar no n8n.";
+      setTimeout(() => { document.getElementById("copyPromptMsg").textContent = ""; }, 3000);
+    });
+  </script>
+</body>
+</html>
