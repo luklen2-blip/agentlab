@@ -192,6 +192,52 @@
     @media (min-width: 760px) {
       .proof-grid { grid-template-columns: repeat(3, 1fr); }
     }
+    .steps-tabs {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    @media (min-width: 760px) {
+      .steps-tabs { grid-template-columns: repeat(4, 1fr); }
+    }
+    .step-tab {
+      min-height: 48px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      text-align: left;
+      transition: all .15s ease;
+    }
+    .step-tab.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+      box-shadow: 0 4px 12px rgba(15, 118, 110, 0.25);
+    }
+    .wa-preview {
+      background: #e5ddd5;
+      border-radius: 14px;
+      padding: 16px;
+      border: 1px solid #cbd5e1;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .wa-bubble {
+      max-width: 88%;
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 0.94rem;
+      line-height: 1.45;
+    }
+    .wa-in { background: #fff; align-self: flex-start; border-top-left-radius: 2px; }
+    .wa-out { background: #dcf8c6; align-self: flex-end; border-top-right-radius: 2px; }
     .pix-code {
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
       font-size: 0.82rem;
@@ -272,6 +318,40 @@
             <li>✅ Triagem estritamente logística (modalidade + agenda)</li>
             <li>✅ Custa R$ 99,90/mês — menos que 1 sessão recuperada</li>
           </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="passo-a-passo" style="background:#f8fafc;border-top:1px solid #e2e8f0;">
+    <div class="container">
+      <span class="badge">Passo a Passo Interativo · 4 Etapas</span>
+      <h2 style="margin-top:8px;">Veja como funciona na prática enquanto você atende</h2>
+      <p class="sub">Clique em cada etapa abaixo para simular o fluxo real no WhatsApp do consultório.</p>
+
+      <div class="steps-tabs" role="tablist" aria-label="Etapas do Agent Psi">
+        <button type="button" class="step-tab active" data-step="0">1. Você em sessão</button>
+        <button type="button" class="step-tab" data-step="1">2. Paciente chama</button>
+        <button type="button" class="step-tab" data-step="2">3. Triagem ética (CFP)</button>
+        <button type="button" class="step-tab" data-step="3">4. Você só aprova</button>
+      </div>
+
+      <div class="calc-grid">
+        <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;gap:14px;">
+          <div>
+            <span class="badge" id="stepBadge">Etapa 1 de 4</span>
+            <h3 id="stepTitle" style="margin:10px 0 8px;font-size:1.25rem;color:#042f2e;">Você entra em sessão de 50 minutos</h3>
+            <p id="stepDesc" style="margin:0;color:var(--muted);">Seu foco fica 100% no paciente da vez, sem precisar olhar o celular ou interromper o atendimento.</p>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;">
+            <button type="button" class="btn btn-primary" id="btnNextStep" style="flex:1 1 180px;">Próximo passo →</button>
+            <a href="#teste-gratis" class="btn btn-accent" style="flex:1 1 180px;">Testar 7 dias grátis</a>
+          </div>
+        </div>
+
+        <div class="wa-preview" id="stepPreview" aria-live="polite">
+          <div class="wa-bubble wa-in">🕒 <strong>14:05</strong> — Novo contato chegou no WhatsApp enquanto você está em sessão.</div>
+          <div class="wa-bubble wa-out">🤖 <strong>Agent Psi (em 4s):</strong> Olá! Seja bem-vindo(a) ao consultório. Posso te ajudar a verificar os horários disponíveis?</div>
         </div>
       </div>
     </div>
@@ -487,6 +567,72 @@
         status.textContent = "Não foi possível conectar ao servidor. Tente novamente.";
       }
     });
+
+    // Passo a passo interativo (4 etapas)
+    const stepsData = [
+      {
+        badge: "Etapa 1 de 4",
+        title: "Você entra em sessão de 50 minutos",
+        desc: "Seu foco fica 100% no paciente da vez, sem precisar olhar o celular ou interromper o atendimento.",
+        bubbles: [
+          { type: "in", html: "🕒 <strong>14:05</strong> — Novo contato chegou no WhatsApp enquanto você está em sessão." },
+          { type: "out", html: "🤖 <strong>Agent Psi (em 4s):</strong> Olá! Seja bem-vindo(a) ao consultório. Posso te ajudar a verificar os horários disponíveis?" }
+        ]
+      },
+      {
+        badge: "Etapa 2 de 4",
+        title: "Paciente recebe acolhimento imediato",
+        desc: "Quem procura terapia geralmente manda mensagem para 2 ou 3 profissionais. Responder na hora evita que ele feche com outro consultório.",
+        bubbles: [
+          { type: "in", html: "<strong>Paciente:</strong> Oi! Gostaria de saber se tem horário para terapia essa semana." },
+          { type: "out", html: "🤖 <strong>Agent Psi:</strong> Temos sim! Você prefere atendimento <strong>online</strong> ou <strong>presencial</strong>?" }
+        ]
+      },
+      {
+        badge: "Etapa 3 de 4",
+        title: "Triagem 100% logística dentro do CFP",
+        desc: "Zero aconselhamento clínico, zero perguntas íntimas: a secretária coleta apenas modalidade, turno de preferência e nome completo.",
+        bubbles: [
+          { type: "in", html: "<strong>Paciente:</strong> Online, de preferência no fim da tarde. Meu nome é Mariana." },
+          { type: "out", html: "🤖 <strong>Agent Psi:</strong> Perfeito, Mariana! Temos quinta-feira às 17h ou sexta às 18h. Qual prefere?" }
+        ]
+      },
+      {
+        badge: "Etapa 4 de 4",
+        title: "Você sai da sessão com a agenda encaminhada",
+        desc: "Ao terminar o atendimento, tudo já está organizado com nome, modalidade e horário escolhido — você só aprova.",
+        bubbles: [
+          { type: "in", html: "<strong>Mariana:</strong> Pode ser quinta às 17h!" },
+          { type: "out", html: "✅ <strong>Pré-agendado:</strong> Mariana · Online · Quinta 17h. Confirmação enviada ao psicólogo." }
+        ]
+      }
+    ];
+
+    let currentStep = 0;
+    const stepTabs = document.querySelectorAll(".step-tab");
+    const elStepBadge = document.getElementById("stepBadge");
+    const elStepTitle = document.getElementById("stepTitle");
+    const elStepDesc = document.getElementById("stepDesc");
+    const elStepPreview = document.getElementById("stepPreview");
+    const btnNextStep = document.getElementById("btnNextStep");
+
+    function renderStep(idx) {
+      currentStep = idx % stepsData.length;
+      const item = stepsData[currentStep];
+      stepTabs.forEach((btn, i) => btn.classList.toggle("active", i === currentStep));
+      elStepBadge.textContent = item.badge;
+      elStepTitle.textContent = item.title;
+      elStepDesc.textContent = item.desc;
+      elStepPreview.innerHTML = item.bubbles
+        .map((b) => `<div class="wa-bubble ${b.type === "in" ? "wa-in" : "wa-out"}">${b.html}</div>`)
+        .join("");
+      btnNextStep.textContent = currentStep === stepsData.length - 1 ? "Rever passo 1 ↺" : "Próximo passo →";
+    }
+
+    stepTabs.forEach((btn) => {
+      btn.addEventListener("click", () => renderStep(Number(btn.dataset.step)));
+    });
+    btnNextStep.addEventListener("click", () => renderStep(currentStep + 1));
 
     // WebMCP support (seo-ia-e-webmcp)
     if (typeof navigator !== "undefined" && navigator.modelContext?.registerTool) {
